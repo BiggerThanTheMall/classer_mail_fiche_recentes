@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Modulr - Association Rapide Fiches Récentes
 // @namespace    https://github.com/BiggerThanTheMall/classer_mail_fiche_recentes
-// @version      1.1.3
+// @version      1.1.4
 // @description  Permet d'associer rapidement un email à une fiche client en utilisant les dernières fiches consultées.
 // @author       BiggerThanTheMall
 // @match        https://courtage.modulr.fr/fr/scripts/emails/emails_view.php*
@@ -49,9 +49,9 @@
         container.id = "recent-entities-container";
         container.innerHTML = `
             <h2 class="tabs_content_title medium_margin_top" id="recent-entities-section">
-                <span class="fa fa-history"></span> Sélection rapide (Fiches clients récentes)
+                <span class="fa fa-history"></span> Fiches clients récentes
             </h2>
-            <div class="high_margin_bottom" style="max-height: 180px; overflow-y: auto; border: 2px solid #3498db; border-radius: 5px; background: #fff;">
+            <div class="high_margin_bottom" style="max-height:min(28vh,220px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--mdr-color-border,#d2dae0);border-radius:var(--mdr-radius-md,8px);background:var(--mdr-color-surface,#fff);">
                 <ul class="ul_table_list list_no_style" id="recent-entities-list">
                     <li class="medium_padding">Chargement...</li>
                 </ul>
@@ -87,6 +87,7 @@
             if (!container.isConnected) return;
             status.textContent = 'Historique indisponible. ' + error.message + ' ';
             const retry = document.createElement('button');
+            retry.className = 'ui_button';
             retry.type = 'button';
             retry.textContent = 'Réessayer';
             retry.onclick = () => loadRecentClients(container, popup);
@@ -116,7 +117,7 @@
 
             li.onclick = function() {
                 list.querySelectorAll('.recent-item-js').forEach(el => el.style.background = '');
-                li.style.background = '#e1f5fe';
+                li.style.background = 'var(--mdr-color-primary-soft,#e4ecf1)';
                 const currentId = popup.querySelector('#email_association_entity_id');
                 const currentType = popup.querySelector('#email_association_entity_name');
                 const currentLabel = popup.querySelector('#email_association_entity');
