@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Modulr - Association Rapide Fiches Récentes
 // @namespace    https://github.com/BiggerThanTheMall/classer_mail_fiche_recentes
-// @version      1.1.4
+// @version      1.1.5
 // @description  Permet d'associer rapidement un email à une fiche client en utilisant les dernières fiches consultées.
 // @author       BiggerThanTheMall
 // @match        https://courtage.modulr.fr/fr/scripts/emails/emails_view.php*
@@ -108,14 +108,24 @@
             li.className = (seen.size % 2 === 0 ? 'even' : 'odd') + ' recent-item-js';
             seen.add(id);
             li.style.cursor = 'pointer';
-            const row = document.createElement('div');
+            const row = document.createElement('button');
+            row.type = 'button';
             row.className = 'block medium_padding';
+            row.style.cssText = 'display:flex;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;gap:.45rem';
             const icon = document.createElement('span');
             icon.className = 'fa fa-user low_padding_right';
-            row.append(icon, ' ' + label);
+            icon.setAttribute('aria-hidden', 'true');
+            const name = document.createElement('span');
+            name.textContent = label;
+            name.style.overflowWrap = 'anywhere';
+            const ref = document.createElement('span');
+            ref.textContent = 'n° ' + id;
+            ref.style.cssText = 'margin-inline-start:auto;white-space:nowrap;font-size:.9em;color:var(--mdr-color-text-muted,#465e70)';
+            row.append(icon, name, ref);
             li.append(row);
 
             li.onclick = function() {
+                if (!popup.isConnected || !list.isConnected || !popup.contains(list)) return;
                 list.querySelectorAll('.recent-item-js').forEach(el => el.style.background = '');
                 li.style.background = 'var(--mdr-color-primary-soft,#e4ecf1)';
                 const currentId = popup.querySelector('#email_association_entity_id');
